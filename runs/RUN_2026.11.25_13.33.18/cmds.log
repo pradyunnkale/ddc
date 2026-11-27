@@ -1,0 +1,48 @@
+Wed Nov 25 13:33:19 UTC 2026 - Executing "openroad -exit -no_init -python /openlane/scripts/odbpy/lefutil.py get_metal_layers -o /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/layers.list /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef"
+
+Wed Nov 25 13:33:19 UTC 2026 - Executing "/openlane/scripts/mergeLef.py -o /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/merged.nom.lef -i /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef {/home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef} |& tee /dev/null"
+
+Wed Nov 25 13:33:19 UTC 2026 - Executing "/openlane/scripts/mergeLef.py -o /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/merged.min.lef -i /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__min.tlef {/home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef} |& tee /dev/null"
+
+Wed Nov 25 13:33:19 UTC 2026 - Executing "/openlane/scripts/mergeLef.py -o /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/merged.max.lef -i /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__max.tlef {/home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef} |& tee /dev/null"
+
+Wed Nov 25 13:33:19 UTC 2026 - Executing "python3 /openlane/scripts/mergeLib.py --output /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/synthesis/merged.lib --name sky130A_merged /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+
+Wed Nov 25 13:33:19 UTC 2026 - Executing "python3 /openlane/scripts/libtrim.py --cell-file /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/synthesis/trimmed.lib.exclude.list --output /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/synthesis/trimmed.lib /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/synthesis/merged.lib"
+
+Wed Nov 25 13:33:20 UTC 2026 - Executing "python3 /openlane/scripts/libtrim.py --cell-file /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/cts/cts.lib.exclude.list --output /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/cts/cts.lib /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+
+Wed Nov 25 13:33:20 UTC 2026 - Executing "python3 /openlane/scripts/libtrim.py --cell-file /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/cts/cts-fastest.lib.exclude.list --output /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/cts/cts-fastest.lib /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib"
+
+Wed Nov 25 13:33:20 UTC 2026 - Executing "python3 /openlane/scripts/libtrim.py --cell-file /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/cts/cts-slowest.lib.exclude.list --output /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/cts/cts-slowest.lib /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib"
+
+Wed Nov 25 13:33:20 UTC 2026 - Executing "python3 /openlane/scripts/new_tracks.py -i /home/prady/.ciel/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tracks.info -o /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/routing/config.tracks"
+
+Wed Nov 25 13:33:20 UTC 2026 - Executing "echo {OpenLane ff5509f65b17bfa4068d5336495ab1718987ff69} > /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/OPENLANE_COMMIT"
+
+Wed Nov 25 13:33:20 UTC 2026 - Executing "bash -c {verilator  --lint-only  -Wall  --Wno-DECLFILENAME  --top-module counter  /home/prady/ddc/src/counter.sv -Wno-fatal --relative-includes |& tee /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/logs/synthesis/linter.log /dev/null}"
+
+Wed Nov 25 13:33:20 UTC 2026 - Executing "sed -E {s/^([[:space:]]+)pg_pin(.*)/\1pin\2\n\1    direction : "inout";/g} /home/prady/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib > /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/synthesis/1-sky130_fd_sc_hd__tt_025C_1v80.no_pg.lib"
+
+Wed Nov 25 13:33:21 UTC 2026 - Executing "sed -E {s/^([[:space:]]+)pg_pin(.*)/\1pin\2\n\1    direction : "inout";/g} /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/synthesis/trimmed.lib > /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/synthesis/1-trimmed.no_pg.lib"
+
+Wed Nov 25 13:33:21 UTC 2026 - Executing "yosys -c /openlane/scripts/yosys/synth.tcl |& tee /dev/null /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/logs/synthesis/1-synthesis.log"
+
+Wed Nov 25 13:33:21 UTC 2026 - Executing "sed -i.bak -e {s/\(set ::env(CURRENT_NETLIST)\).*/\1 \/home\/prady\/ddc\/runs\/RUN_2026.11.25_13.33.18\/results\/synthesis\/counter.v/} /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/config.tcl"
+
+Wed Nov 25 13:33:21 UTC 2026 - Executing "sed -i.bak /defparam/d /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/results/synthesis/counter.v"
+
+Wed Nov 25 13:33:21 UTC 2026 - Executing "sta -exit -no_init /openlane/scripts/openroad/sta/multi_corner.tcl |& tee /dev/null /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/logs/synthesis/2-sta.log"
+
+Wed Nov 25 13:33:22 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/floorplan.tcl |& tee /dev/null /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/logs/floorplan/3-initial_fp.log"
+
+Wed Nov 25 13:33:22 UTC 2026 - Executing "openroad -exit -no_init -python /openlane/scripts/odbpy/snap_to_grid.py --output /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/floorplan/3-minimized_pdn.txt --input-lef /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/merged.nom.lef 3.3350000000000004 3.0599999999999996 6.670000000000001 6.119999999999999"
+
+Wed Nov 25 13:33:22 UTC 2026 - Executing "openroad -exit -no_init -python /openlane/scripts/odbpy/defutil.py extract_core_dims --output-data /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/dimensions.txt --input-lef /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/merged.nom.lef /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/tmp/floorplan/3-initial_fp.def"
+
+Wed Nov 25 13:33:23 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/ioplacer.tcl |& tee /dev/null /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/logs/floorplan/4-io.log"
+
+Wed Nov 25 13:33:23 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/tapcell.tcl |& tee /dev/null /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/logs/floorplan/5-tap.log"
+
+Wed Nov 25 13:33:24 UTC 2026 - Executing "openroad -exit /openlane/scripts/openroad/pdn.tcl |& tee /dev/null /home/prady/ddc/runs/RUN_2026.11.25_13.33.18/logs/floorplan/6-pdn.log"
+
